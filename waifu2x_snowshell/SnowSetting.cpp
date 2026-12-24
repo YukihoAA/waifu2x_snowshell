@@ -473,7 +473,30 @@ bool SnowSetting::loadSetting()
 		Init();
 
 	LPWSTR buf = new WCHAR[MAX_PATH];
-	wstring Section = L"Snowshell";
+	// Resolve the configured executable paths before restoring the selected converter.
+	wstring Section = L"Converter";
+
+	GetPrivateProfileStringW(Section.c_str(), L"waifu2x-caffe", CONVERTER_CAFFE.getExePath().c_str(), buf, MAX_PATH, INIPath.c_str());
+	CONVERTER_CAFFE.setExePath(buf);
+	CONVERTER_CAFFE.checkAvailable();
+
+	GetPrivateProfileStringW(Section.c_str(), L"waifu2x-converter-cpp", CONVERTER_CPP.getExePath().c_str(), buf, MAX_PATH, INIPath.c_str());
+	CONVERTER_CPP.setExePath(buf);
+	CONVERTER_CPP.checkAvailable();
+
+	GetPrivateProfileStringW(Section.c_str(), L"waifu2x-ncnn-vulkan", CONVERTER_VULKAN.getExePath().c_str(), buf, MAX_PATH, INIPath.c_str());
+	CONVERTER_VULKAN.setExePath(buf);
+	CONVERTER_VULKAN.checkAvailable();
+
+	GetPrivateProfileStringW(Section.c_str(), L"realcugan-vulkan", CONVERTER_CUGAN.getExePath().c_str(), buf, MAX_PATH, INIPath.c_str());
+	CONVERTER_CUGAN.setExePath(buf);
+	CONVERTER_CUGAN.checkAvailable();
+
+	GetPrivateProfileStringW(Section.c_str(), L"realesrgan-vulkan", CONVERTER_ESRGAN.getExePath().c_str(), buf, MAX_PATH, INIPath.c_str());
+	CONVERTER_ESRGAN.setExePath(buf);
+	CONVERTER_ESRGAN.checkAvailable();
+
+	Section = L"Snowshell";
 	wstring Key, Value;
 
 	Key = L"ConverterNum";
@@ -531,29 +554,6 @@ bool SnowSetting::loadSetting()
 
 	GetPrivateProfileStringW(Section.c_str(), L"OutputDirName", L"output", buf, MAX_PATH, INIPath.c_str());
 	OutputDirName = buf;
-
-
-	Section = L"Converter";
-
-	GetPrivateProfileStringW(Section.c_str(), L"waifu2x-caffe", CONVERTER_CAFFE.getExePath().c_str(), buf, MAX_PATH, INIPath.c_str());
-	CONVERTER_CAFFE.setExePath(buf);
-	CONVERTER_CAFFE.checkAvailable();
-
-	GetPrivateProfileStringW(Section.c_str(), L"waifu2x-converter-cpp", CONVERTER_CPP.getExePath().c_str(), buf, MAX_PATH, INIPath.c_str());
-	CONVERTER_CPP.setExePath(buf);
-	CONVERTER_CPP.checkAvailable();
-
-	GetPrivateProfileStringW(Section.c_str(), L"waifu2x-ncnn-vulkan", CONVERTER_VULKAN.getExePath().c_str(), buf, MAX_PATH, INIPath.c_str());
-	CONVERTER_VULKAN.setExePath(buf);
-	CONVERTER_VULKAN.checkAvailable();
-
-	GetPrivateProfileStringW(Section.c_str(), L"realcugan-vulkan", CONVERTER_CUGAN.getExePath().c_str(), buf, MAX_PATH, INIPath.c_str());
-	CONVERTER_CUGAN.setExePath(buf);
-	CONVERTER_CUGAN.checkAvailable();
-
-	GetPrivateProfileStringW(Section.c_str(), L"realesrgan-vulkan", CONVERTER_ESRGAN.getExePath().c_str(), buf, MAX_PATH, INIPath.c_str());
-	CONVERTER_ESRGAN.setExePath(buf);
-	CONVERTER_ESRGAN.checkAvailable();
 
 
 	Section = L"Model";
