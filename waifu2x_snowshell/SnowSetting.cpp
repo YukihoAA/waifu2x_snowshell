@@ -15,8 +15,8 @@ int SnowSetting::CoreNum;
 bool SnowSetting::IsCPU;
 
 const int SnowSetting::LangNum = 10;
-wstring SnowSetting::LangName[LangNum] = { L"한국어", L"English", L"日本語", L"中文", L"Deutsch", L"Svenska" , L"Portuguese", L"Ukrainian", L"Svenska", L"Русский"};
-wstring SnowSetting::LangFile[LangNum] = { L"Korean.ini", L"English.ini", L"Japanese.ini", L"Chinese.ini", L"German.ini", L"Swedish.ini", L"Portuguese.ini", L"Ukrainian.ini", L"Swedish.ini", L"Russian.ini"};
+wstring SnowSetting::LangName[LangNum] = { L"한국어", L"English", L"日本語", L"中文", L"Deutsch", L"Svenska" , L"Portuguese", L"Ukrainian", L"Español", L"Русский"};
+wstring SnowSetting::LangFile[LangNum] = { L"Korean.ini", L"English.ini", L"Japanese.ini", L"Chinese.ini", L"German.ini", L"Swedish.ini", L"Portuguese.ini", L"Ukrainian.ini", L"Spanish.ini", L"Russian.ini"};
 
 
 const int SnowSetting::VulkanScaleNum = 4;
@@ -176,7 +176,7 @@ void SnowSetting::loadLocale()
 	INT_SETTING_VER = GetPrivateProfileIntW(L"Snowshell", L"INT_SETTING_VER", 0, LangFileName.c_str());
 	if (!FileExists(LangFileName.c_str()) || INT_SETTING_VER < SETTING_VER_MINIMUM) {
 		const int resources[] = { IDR_LANG_KO, IDR_LANG_EN, IDR_LANG_JP, IDR_LANG_CN, IDR_LANG_DE,
-			IDR_LANG_SV, IDR_LANG_PT, IDR_LANG_UKR, IDR_LANG_SW, IDR_LANG_RUS };
+			IDR_LANG_SV, IDR_LANG_PT, IDR_LANG_UKR, IDR_LANG_SP, IDR_LANG_RUS };
 		bool directoryReady = CreateDirectoryW(LangPath.c_str(), nullptr) != FALSE || GetLastError() == ERROR_ALREADY_EXISTS;
 		HRSRC resource = FindResourceW(g_hInst, MAKEINTRESOURCEW(resources[getLang()]), L"LANG");
 		HGLOBAL loaded = resource ? LoadResource(g_hInst, resource) : nullptr;

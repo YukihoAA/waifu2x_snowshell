@@ -68,6 +68,12 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release' and '$(SnowshellSigningThumbprint)'!=''">
+    <PostBuildEvent>
+      <Message>Signing Snowshell with SignTool</Message>
+      <Command>signtool.exe sign /s My /sha1 "$(SnowshellSigningThumbprint)" /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 "$(TargetPath)"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
   <PropertyGroup />
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -153,6 +159,10 @@
     <None Include="Lang\Korean.ini" />
     <None Include="Lang\Portuguese.ini" />
     <None Include="Lang\Russian.ini" />
+    <None Include="Lang\Spanish.ini">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ExcludedFromBuild>
+    </None>
     <None Include="Lang\Swedish.ini" />
     <None Include="Lang\Ukrainian.ini" />
   </ItemGroup>
