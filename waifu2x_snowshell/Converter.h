@@ -103,8 +103,13 @@ public:
 
 
 class Converter_Esrgan : public Converter {
+	std::wstring X2OptionString;
+	std::wstring X4OptionString;
+
 public:
 	Converter_Esrgan() : Converter() {};
 	Converter_Esrgan(std::wstring exePath) : Converter(exePath) {};
+	void setScaleOptionString(bool isX2, const std::wstring& optionString);
+	std::wstring getScaleOptionString(bool isX2);
 	virtual bool execute(ConvertOption* convertOption, bool noLabel = false) override;
 };

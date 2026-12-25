@@ -587,8 +587,12 @@ bool SnowSetting::loadSetting()
 	GetPrivateProfileStringW(Section.c_str(), L"realcugan-vulkan", L"", buf, MAX_PATH, INIPath.c_str());
 	CONVERTER_CUGAN.setOptionString(buf);
 
-	GetPrivateProfileStringW(Section.c_str(), L"realesrgan-vulkan", L"", buf, MAX_PATH, INIPath.c_str());
-	CONVERTER_ESRGAN.setOptionString(buf);
+	// The legacy shared option can select an incompatible model for x2.
+	GetPrivateProfileStringW(Section.c_str(), L"realesrgan-vulkan-x2", L"", buf, MAX_PATH, INIPath.c_str());
+	CONVERTER_ESRGAN.setScaleOptionString(true, buf);
+
+	GetPrivateProfileStringW(Section.c_str(), L"realesrgan-vulkan-x4", L"", buf, MAX_PATH, INIPath.c_str());
+	CONVERTER_ESRGAN.setScaleOptionString(false, buf);
 
 	// Set Converter
 	if (CurrentConverter == nullptr) {
@@ -705,7 +709,9 @@ bool SnowSetting::saveSetting()
 
 	WritePrivateProfileString(Section.c_str(), L"realcugan-vulkan", CONVERTER_CUGAN.getOptionString().c_str(), INIPath.c_str());
 
-	WritePrivateProfileString(Section.c_str(), L"realesrgan-vulkan", CONVERTER_ESRGAN.getOptionString().c_str(), INIPath.c_str());
+	WritePrivateProfileString(Section.c_str(), L"realesrgan-vulkan-x2", CONVERTER_ESRGAN.getScaleOptionString(true).c_str(), INIPath.c_str());
+
+	WritePrivateProfileString(Section.c_str(), L"realesrgan-vulkan-x4", CONVERTER_ESRGAN.getScaleOptionString(false).c_str(), INIPath.c_str());
 
 	return true;
 }

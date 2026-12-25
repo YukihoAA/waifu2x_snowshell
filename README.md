@@ -63,8 +63,8 @@ To change your conversion setting, select option at menu bar. <br/>
 
 ### Real-ESRGAN x2 and x4 scaling
 
-> With no `-n` in `[CustomOption]`, select `x2.0` to automatically use `realesr-animevideov3`, or `x4.0` to use `realesrgan-x4plus-anime`. The default Real-ESRGAN custom option is empty.
-> An explicit `-n model-name` in `[CustomOption]` takes priority over automatic model selection. Existing config.ini files containing `-n` retain that override; clear it to enable automatic selection.
+> Leave `realesrgan-vulkan-x2` and `realesrgan-vulkan-x4` empty in `[CustomOption]` to use the defaults. Snowshell selects `realesr-animevideov3` for `x2.0` and `realesrgan-x4plus-anime` for `x4.0`.
+> To override the model, set `-n model-name` in the key for that scale. The legacy `realesrgan-vulkan` key is ignored in `[CustomOption]`.
 > For automatic selection, the model directory must contain `realesr-animevideov3-x2.param` and `.bin` for x2, and `realesrgan-x4plus-anime.param` and `.bin` for x4.
 > Other scale presets and custom scaling remain disabled for Real-ESRGAN.
 
@@ -81,6 +81,6 @@ To change your conversion setting, select option at menu bar. <br/>
 > 3-2. waifu2x_caffe: [waifu2x-caffe](https://github.com/lltcggie/waifu2x-caffe) <br/>
 > 3-3. waifu2x_ncnn-vulkan: [waifu2x-ncnn-vulkan](https://github.com/nihui/waifu2x-ncnn-vulkan) <br/>
 > 3-4. realcugan-vulkan: [Real=CUGAN](https://github.com/nihui/realcugan-ncnn-vulkan) <br/>
-> 3-5. realesrgan-vulkan: [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan) <br/>
+> 3-5. realesrgan-vulkan-x2 and realesrgan-vulkan-x4: [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan) <br/>
 > 4. If you want to ignore/override settings that Snowshell supports, add -- to end of optionstring to ignore all settings.<br/>
 > 4-1. you cannot override input file name because it is nessesory to make Snowshell works.

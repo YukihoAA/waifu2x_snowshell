@@ -756,12 +756,22 @@ bool Converter_Cugan::execute(ConvertOption* convertOption, bool noLabel) {
 }
 
 
+void Converter_Esrgan::setScaleOptionString(bool isX2, const std::wstring& optionString) {
+	std::lock_guard<std::mutex> lock(QueueMutex);
+	(isX2 ? X2OptionString : X4OptionString) = optionString;
+}
+
+std::wstring Converter_Esrgan::getScaleOptionString(bool isX2) {
+	std::lock_guard<std::mutex> lock(QueueMutex);
+	return isX2 ? X2OptionString : X4OptionString;
+}
+
 bool Converter_Esrgan::execute(ConvertOption* convertOption, bool noLabel) {
 	const std::wstring scale = convertOption->getScaleRatio();
-	const bool forceTTA = scale == L"2.0" || scale == L"2";
+	const bool isX2 = scale == L"2.0" || scale == L"2";
 	// TTA avoids the bundled backend's RGBA x2 Vulkan failure; retain the caller's settings.
 	ConvertOption effectiveOption = *convertOption;
-	if (forceTTA)
+	if (isX2)
 		effectiveOption.setTTAEnabled(true);
 	convertOption = &effectiveOption;
 	noLabel = noLabel || convertOption->getNoLabel();
@@ -779,15 +789,15 @@ bool Converter_Esrgan::execute(ConvertOption* convertOption, bool noLabel) {
 
 	ExportNameStream << InputNameWithSourceExtension(InputName) << L"_esrgan";
 
-	const std::wstring customOption = getOptionString();
-	// Select a model for this queued job only when the user has not specified -n.
+	const std::wstring customOption = getScaleOptionString(isX2);
+	// Select a default model when the options for this scale do not specify -n.
 	if (!HasEsrganModelOption(customOption)) {
-		ParamStream << L"-n " << (scale == L"2.0" || scale == L"2"
+		ParamStream << L"-n " << (isX2
 			? L"realesr-animevideov3" : L"realesrgan-x4plus-anime") << L" ";
 	}
 
 	// Place forced TTA before custom options so -- cannot suppress it.
-	if (forceTTA)
+	if (isX2)
 		ParamStream << L"-x ";
 
 	// add custom option (user can use -- / --ignore_rest flag to ignore rest of parameter)
@@ -809,7 +819,7 @@ bool Converter_Esrgan::execute(ConvertOption* convertOption, bool noLabel) {
 	// set tta mode
 	if (convertOption->getTTAEnabled())
 	{
-		if (!forceTTA)
+		if (!isX2)
 			ParamStream << L"-x ";
 		if (!noLabel)
 			ExportNameStream << L"_tta_1";
